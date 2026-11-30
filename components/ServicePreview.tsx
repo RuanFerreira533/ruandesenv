@@ -299,7 +299,7 @@ function StockMock() {
 
 function BookingMock() {
   const pros = [
-    ["AM", "Ana"],
+    ["CM", "Carla"],
     ["JS", "João"],
     ["LR", "Léo"],
   ];
@@ -345,7 +345,7 @@ function BookingMock() {
         </div>
         <div className="anim-rise mt-auto hidden rounded-md border border-paper/10 bg-paper/[0.03] p-2.5 sm:block" style={d(5)}>
           <p className="text-paper/45">Seu horário</p>
-          <p className="mt-1 font-semibold">Sessão, 60 min com Ana</p>
+          <p className="mt-1 font-semibold">Sessão, 60 min com Carla</p>
           <p className="text-paper/70">Quarta, 10/12 às 10:00</p>
         </div>
         <span className="anim-fade hidden rounded-md bg-signal px-3 py-2 text-center font-semibold sm:block">
