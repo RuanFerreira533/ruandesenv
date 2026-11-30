@@ -1,7 +1,8 @@
 import { CheckIcon } from "lucide-react";
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 
-// Exemplos de cada etapa de "Como trabalho", acontecendo conforme a rolagem (classes reveal-*, grow-y,
+// Exemplos de cada etapa de "Como trabalho", acontecendo conforme a rolagem (classes reveal-*,
 // recolor, wipe no globals.css). São ilustrações: nada de dados reais. Sem cursores/setas (exclusivos do hero).
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
@@ -98,54 +99,75 @@ export function DraftDemo() {
   );
 }
 
-// 3. Ajustes: chega o pedido, o botão muda de cor e o ajuste é confirmado.
+// 3. Ajustes: mini site arrumado; chega o pedido do cliente embaixo, o botão muda de cor e o ajuste é confirmado.
 export function TweakDemo() {
   return (
     <Card>
-      <div className="relative rounded-lg border border-paper/10 p-4">
-        <span className="block h-3 w-16 rounded-sm bg-paper/20" />
-        <span className="mt-4 block h-4 w-3/4 rounded-sm bg-paper/70" />
-        <span className="mt-2 block h-4 w-1/2 rounded-sm bg-paper/70" />
-        <span className="recolor mt-5 inline-block rounded bg-signal px-4 py-2 text-sm" style={i(1)}>
-          Agendar horário
-        </span>
-        <span
-          className="reveal-pop absolute right-3 top-10 max-w-[60%] rounded-xl rounded-br-sm bg-paper px-3 py-2 text-xs text-ink shadow-lg"
-          style={i(0.3)}
-        >
-          Dá pra deixar o botão vermelho?
-        </span>
+      <div className="overflow-clip rounded-lg border border-paper/10 bg-[#141010]">
+        <div className="flex items-center justify-between border-b border-paper/10 px-3 py-2">
+          <span className="h-2.5 w-10 rounded-sm bg-signal" />
+          <span className="flex gap-2">
+            {[0, 1, 2].map((n) => (
+              <span key={n} className="h-1.5 w-6 rounded-sm bg-paper/30" />
+            ))}
+          </span>
+        </div>
+        <div className="grid grid-cols-[1.2fr_1fr] gap-4 p-4">
+          <div className="flex flex-col">
+            <span className="h-3 w-4/5 rounded-sm bg-paper/80" />
+            <span className="mt-2 h-3 w-3/5 rounded-sm bg-paper/80" />
+            <span className="mt-3 h-1.5 w-full rounded-sm bg-paper/20" />
+            <span className="mt-1.5 h-1.5 w-4/5 rounded-sm bg-paper/20" />
+            <span className="recolor mt-4 self-start rounded bg-signal px-3 py-1.5 text-xs font-semibold" style={i(1)}>
+              Agendar horário
+            </span>
+          </div>
+          <div className="rounded-md bg-[linear-gradient(135deg,rgb(227_38_27/0.5),rgb(20_16_16)_75%)]" />
+        </div>
       </div>
-      <span className="reveal-pop mt-4 inline-flex items-center gap-2 rounded-full border border-signal/40 bg-signal/10 px-3 py-1.5 text-sm text-paper" style={i(1.6)}>
+      <div
+        className="reveal-pop relative ml-6 mt-4 w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-paper px-3.5 py-2.5 text-sm leading-snug text-ink"
+        style={i(0.3)}
+      >
+        <span className="mb-0.5 block text-[11px] font-semibold text-signal">Cliente</span>
+        Dá pra deixar o botão vermelho?
+      </div>
+      <span
+        className="reveal-pop mt-3 inline-flex items-center gap-2 rounded-full border border-signal/40 bg-signal/10 px-3 py-1.5 text-sm text-paper"
+        style={i(1.6)}
+      >
         <CheckIcon className="size-4 text-signal" /> Ajuste feito
       </span>
     </Card>
   );
 }
 
-// 4. No ar: o site publicado, as visitas subindo e a primeira mensagem chegando.
+// 4. No ar: a miniatura do próprio portfólio publicado, com a primeira mensagem chegando.
 export function LiveDemo() {
-  const bars = [30, 45, 38, 60, 72, 66, 90];
   return (
-    <Card>
-      <div className="flex items-center gap-2 rounded-md bg-paper/5 px-3 py-2 text-xs">
-        <span className="size-2 rounded-full bg-paper/30" />
-        <span className="flex-1 text-paper/60">seunegocio.com.br</span>
-        <span className="flex items-center gap-1.5 rounded-full bg-signal/15 px-2 py-0.5 text-signal">
+    <Card className="!p-0 overflow-clip">
+      <div className="flex items-center gap-2 border-b border-paper/10 px-3 py-2 text-xs">
+        <span className="flex gap-1.5">
+          <span className="size-2 rounded-full bg-paper/15" />
+          <span className="size-2 rounded-full bg-paper/15" />
+          <span className="size-2 rounded-full bg-signal/70" />
+        </span>
+        <span className="flex-1 truncate rounded bg-paper/5 px-2 py-1 text-paper/60">ruandesenv.vercel.app</span>
+        <span className="reveal-pop flex items-center gap-1.5 rounded-full bg-signal/15 px-2 py-0.5 text-signal" style={i(0.3)}>
           <span className="size-1.5 rounded-full bg-signal" /> No ar
         </span>
       </div>
-      <p className="mt-4 text-xs text-paper/45">Visitas na semana</p>
-      <div className="mt-2 flex h-28 items-end gap-2">
-        {bars.map((h, n) => (
-          <span key={n} className="grow-y flex-1 rounded-t bg-signal/80" style={{ height: `${h}%`, "--i": n * 0.15 } as CSSProperties} />
-        ))}
-      </div>
-      <div className="reveal-pop mt-4 flex items-center gap-3 rounded-lg border border-paper/10 bg-paper/5 px-3 py-2.5 text-sm" style={i(1.6)}>
-        <span className="grid size-7 place-items-center rounded-full bg-signal text-xs">1</span>
-        <div className="leading-tight">
-          <p>Nova mensagem no WhatsApp</p>
-          <p className="text-xs text-paper/50">Oi! Vi o site, quero agendar.</p>
+      <div className="relative aspect-[16/10]">
+        <Image src="/servicos/site-ruan.webp" alt="" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-top" />
+        <div
+          className="reveal-pop absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-lg border border-paper/15 bg-ink/85 px-3 py-2.5 text-sm backdrop-blur"
+          style={i(1.2)}
+        >
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-signal text-xs">1</span>
+          <div className="leading-tight">
+            <p>Nova mensagem no WhatsApp</p>
+            <p className="text-xs text-paper/55">Oi! Vi o site, quero um igual.</p>
+          </div>
         </div>
       </div>
     </Card>

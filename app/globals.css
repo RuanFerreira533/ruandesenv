@@ -117,7 +117,6 @@
     .reveal-zoom,
     .reveal-line,
     .reveal-pop,
-    .grow-y,
     .recolor {
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -145,17 +144,13 @@
     .reveal-pop {
       animation-name: pop;
     }
-    .grow-y {
-      animation-name: grow-y;
-      transform-origin: bottom;
-    }
     .recolor {
       animation-name: recolor;
     }
 
     /* Exemplos de "Como trabalho" (ProcessDemos): cada passo acontece enquanto o card sobe da parte
        de baixo até o meio da tela, um depois do outro (--i), em vez de tudo junto na entrada. */
-    .demo :is(.reveal, .reveal-x, .reveal-pop, .grow-y, .recolor) {
+    .demo :is(.reveal, .reveal-x, .reveal-pop, .recolor) {
       animation-range: cover calc(12% + var(--i, 0) * 7%) cover calc(24% + var(--i, 0) * 7%);
     }
     /* Rascunho → primeira versão: a divisória atravessa o card e o site pronto aparece atrás dela. */
@@ -190,11 +185,6 @@
       animation-timeline: view(block 0% 50%);
       animation-range: entry-crossing 0% entry-crossing 100%;
     }
-  }
-}
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
   }
 }
 @keyframes recolor {
