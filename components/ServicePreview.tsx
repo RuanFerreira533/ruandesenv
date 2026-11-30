@@ -1,3 +1,13 @@
+import {
+  BackpackIcon,
+  CoffeeIcon,
+  GlassesIcon,
+  HeadphonesIcon,
+  KeyRoundIcon,
+  MilkIcon,
+  ShirtIcon,
+  ShoppingBagIcon,
+} from "lucide-react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { content } from "@/content";
@@ -246,9 +256,9 @@ function StockMock() {
       </div>
 
       <div className="grid min-h-0 flex-1 gap-2 sm:grid-cols-[1.6fr_1fr] sm:gap-3">
-        <div className="min-h-0 overflow-clip rounded-md border border-paper/10 bg-paper/[0.03] p-2 sm:p-3">
+        <div className="flex min-h-0 flex-col overflow-clip rounded-md border border-paper/10 bg-paper/[0.03] p-2 sm:p-3">
           {rows.map((r, n) => (
-            <div key={r.name} className="grid grid-cols-[1fr_32%_auto] items-center gap-2 border-b border-paper/5 py-1.5 last:border-0 sm:py-2">
+            <div key={r.name} className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_38%_4.75rem] items-center gap-3 sm:grid-cols-[minmax(0,1fr)_40%_5.75rem] border-b border-paper/5 py-1.5 last:border-0 sm:py-2">
               <span className="truncate text-paper/85">{r.name}</span>
               <span className="h-1.5 overflow-clip rounded-full bg-paper/10">
                 <span
@@ -256,7 +266,7 @@ function StockMock() {
                   style={{ width: `${Math.max(r.level, 3)}%`, ...d(n) }}
                 />
               </span>
-              <span className={`rounded px-1.5 py-0.5 ${chip[r.status as keyof typeof chip]}`}>
+              <span className={`rounded py-0.5 text-center ${chip[r.status as keyof typeof chip]}`}>
                 {label[r.status as keyof typeof label]}
               </span>
             </div>
@@ -404,15 +414,16 @@ function BookingMock() {
 }
 
 function CatalogMock() {
+  // Cada produto com uma miniatura desenhada (ícone) sobre um brilho vermelho.
   const products = [
-    ["Camiseta oversized", "R$ 89,90", 0.55],
-    ["Boné aba curva", "R$ 59,90", 0.3],
-    ["Caneca 350 ml", "R$ 39,90", 0.45],
-    ["Moletom básico", "R$ 149,90", 0.65],
-    ["Ecobag", "R$ 34,90", 0.35],
-    ["Garrafa 500 ml", "R$ 49,90", 0.5],
-    ["Meia cano alto", "R$ 24,90", 0.25],
-    ["Chaveiro", "R$ 14,90", 0.4],
+    ["Camiseta oversized", "R$ 89,90", 0.55, ShirtIcon],
+    ["Fone sem fio", "R$ 199,90", 0.3, HeadphonesIcon],
+    ["Caneca 350 ml", "R$ 39,90", 0.45, CoffeeIcon],
+    ["Mochila urbana", "R$ 179,90", 0.65, BackpackIcon],
+    ["Ecobag", "R$ 34,90", 0.35, ShoppingBagIcon],
+    ["Garrafa 500 ml", "R$ 49,90", 0.5, MilkIcon],
+    ["Óculos de sol", "R$ 119,90", 0.25, GlassesIcon],
+    ["Chaveiro", "R$ 14,90", 0.4, KeyRoundIcon],
   ] as const;
   return (
     <div className="absolute inset-0 flex flex-col gap-2 p-2.5 text-[10px] sm:gap-3 sm:p-4 sm:text-xs" aria-hidden>
@@ -435,7 +446,7 @@ function CatalogMock() {
         ))}
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2 sm:grid-cols-4 sm:gap-3">
-        {products.map(([name, price, glow], n) => (
+        {products.map(([name, price, glow, Icon], n) => (
           <div
             key={name}
             className={`anim-rise relative flex min-h-0 flex-col rounded-md border border-paper/10 bg-paper/[0.03] p-1.5 sm:p-2 ${n >= 4 ? "hidden sm:flex" : ""}`}
@@ -445,7 +456,10 @@ function CatalogMock() {
               className="relative min-h-0 flex-1 rounded"
               style={{ background: `radial-gradient(70% 70% at 50% 60%, rgb(227 38 27 / ${glow}), rgb(20 16 16) 75%)` }}
             >
-              <span className="absolute left-1/2 top-1/2 size-[38%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper/15" />
+              <Icon
+                strokeWidth={1.25}
+                className="absolute left-1/2 top-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2 text-paper drop-shadow-[0_8px_16px_rgb(0_0_0/0.6)]"
+              />
             </span>
             {n === 0 && (
               <span className="absolute left-2.5 top-2.5 rounded bg-signal px-1.5 py-0.5 text-[9px] sm:left-3 sm:top-3">Mais pedido</span>
