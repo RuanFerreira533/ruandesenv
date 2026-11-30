@@ -99,45 +99,51 @@ export function DraftDemo() {
   );
 }
 
-// 3. Ajustes: mini site arrumado; chega o pedido do cliente embaixo, o botão muda de cor e o ajuste é confirmado.
+// 3. Ajustes: conversa no WhatsApp. O cliente pede a mudança e a resposta chega com o site já ajustado
+//    (o botão do mini site fica vermelho depois que a resposta aparece).
 export function TweakDemo() {
   return (
     <Card>
-      <div className="overflow-clip rounded-lg border border-paper/10 bg-[#141010]">
-        <div className="flex items-center justify-between border-b border-paper/10 px-3 py-2">
-          <span className="h-2.5 w-10 rounded-sm bg-signal" />
-          <span className="flex gap-2">
-            {[0, 1, 2].map((n) => (
-              <span key={n} className="h-1.5 w-6 rounded-sm bg-paper/30" />
-            ))}
+      <div className="flex items-center gap-3 border-b border-paper/10 pb-3">
+        <span className="grid size-8 place-items-center rounded-full bg-paper/10 text-xs">CB</span>
+        <div className="text-sm leading-tight">
+          <p>Cliente</p>
+          <p className="text-xs text-paper/45">online</p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-col gap-3 text-sm">
+        <div className="reveal-x max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-paper/10 px-3.5 py-2.5" style={i(0.2)}>
+          Dá pra deixar o botão vermelho?
+          <span className="mt-1 block text-right text-[10px] text-paper/45">10:24</span>
+        </div>
+        <div className="reveal max-w-[88%] self-end rounded-2xl rounded-tr-sm bg-signal/20 p-2" style={i(0.8)}>
+          <div className="overflow-clip rounded-lg border border-paper/10 bg-[#141010]">
+            <div className="flex items-center justify-between border-b border-paper/10 px-2.5 py-1.5">
+              <span className="h-2 w-8 rounded-sm bg-signal" />
+              <span className="flex gap-1.5">
+                {[0, 1, 2].map((n) => (
+                  <span key={n} className="h-1 w-4 rounded-sm bg-paper/30" />
+                ))}
+              </span>
+            </div>
+            <div className="grid grid-cols-[1.3fr_1fr] gap-3 p-3">
+              <div className="flex flex-col">
+                <span className="h-2 w-4/5 rounded-sm bg-paper/80" />
+                <span className="mt-1.5 h-2 w-3/5 rounded-sm bg-paper/80" />
+                <span className="recolor mt-3 self-start rounded bg-signal px-2 py-1 text-[10px] font-semibold" style={i(1.4)}>
+                  Agendar horário
+                </span>
+              </div>
+              <div className="rounded bg-[linear-gradient(135deg,rgb(227_38_27/0.5),rgb(20_16_16)_75%)]" />
+            </div>
+          </div>
+          <p className="px-1.5 pt-2">Pronto! Já está no ar.</p>
+          <span className="flex items-center justify-end gap-1 px-1.5 text-[10px] text-paper/60">
+            10:31 <CheckIcon className="size-3" />
+            <CheckIcon className="-ml-2 size-3" />
           </span>
         </div>
-        <div className="grid grid-cols-[1.2fr_1fr] gap-4 p-4">
-          <div className="flex flex-col">
-            <span className="h-3 w-4/5 rounded-sm bg-paper/80" />
-            <span className="mt-2 h-3 w-3/5 rounded-sm bg-paper/80" />
-            <span className="mt-3 h-1.5 w-full rounded-sm bg-paper/20" />
-            <span className="mt-1.5 h-1.5 w-4/5 rounded-sm bg-paper/20" />
-            <span className="recolor mt-4 self-start rounded bg-signal px-3 py-1.5 text-xs font-semibold" style={i(1)}>
-              Agendar horário
-            </span>
-          </div>
-          <div className="rounded-md bg-[linear-gradient(135deg,rgb(227_38_27/0.5),rgb(20_16_16)_75%)]" />
-        </div>
       </div>
-      <div
-        className="reveal-pop relative ml-6 mt-4 w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-paper px-3.5 py-2.5 text-sm leading-snug text-ink"
-        style={i(0.3)}
-      >
-        <span className="mb-0.5 block text-[11px] font-semibold text-signal">Cliente</span>
-        Dá pra deixar o botão vermelho?
-      </div>
-      <span
-        className="reveal-pop mt-3 inline-flex items-center gap-2 rounded-full border border-signal/40 bg-signal/10 px-3 py-1.5 text-sm text-paper"
-        style={i(1.6)}
-      >
-        <CheckIcon className="size-4 text-signal" /> Ajuste feito
-      </span>
     </Card>
   );
 }

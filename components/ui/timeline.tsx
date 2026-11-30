@@ -70,11 +70,11 @@ export function Timeline({
             className="reveal relative grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 md:gap-x-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-14"
             style={{ "--i": i * 0.3 } as CSSProperties}
           >
-            {/* Esconde a linha abaixo do último ícone. */}
+            {/* Esconde a linha abaixo do último ícone; 32 px de largura para cobrir também o brilho dela. */}
             {showConnectors && last && (
               <span
                 aria-hidden
-                className="absolute bottom-0 left-4 top-5 w-2 bg-ink md:left-6 md:top-7 lg:left-1/2 lg:-translate-x-1/2"
+                className="absolute bottom-0 left-1 top-5 w-8 bg-ink md:left-3 md:top-7 lg:left-1/2 lg:-translate-x-1/2"
               />
             )}
 
