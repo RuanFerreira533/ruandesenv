@@ -90,7 +90,7 @@ export function Timeline({
                 textLeft ? "lg:col-start-1 lg:items-end lg:text-right" : "lg:col-start-3"
               }`}
             >
-              {item.label && <span className="text-xs text-paper/40 md:text-sm">{item.label}</span>}
+              {item.label && <span className="text-xs text-paper/60 md:text-sm">{item.label}</span>}
               <h3 className="narrow text-2xl uppercase leading-tight md:text-4xl">{item.title}</h3>
               {item.description && (
                 <p className="max-w-[46ch] text-sm leading-relaxed text-paper/60 md:text-lg">{item.description}</p>

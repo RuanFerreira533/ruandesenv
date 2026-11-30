@@ -89,7 +89,7 @@ export default function Hero() {
             {content.name}
             <span className="text-signal">.</span>
           </h1>
-          <p data-wire="9" className="mt-4 max-w-[26ch] text-lg font-bold md:text-2xl leading-tight text-signal">
+          <p data-wire="9" className="mt-4 max-w-[34ch] text-lg font-bold md:text-2xl leading-tight text-signal">
             {content.role}
           </p>
           <p data-wire="10" className="mt-3 max-w-[38ch] text-sm leading-relaxed text-paper/65 md:text-base lg:text-lg">
@@ -102,7 +102,7 @@ export default function Hero() {
           >
             Ver projetos
           </a>
-          <p data-wire="12" className="mt-4 flex items-center gap-2 text-xs text-paper/50 md:text-sm">
+          <p data-wire="12" className="mt-4 flex items-center gap-2 text-xs text-paper/60 md:text-sm">
             <span className="size-1.5 rounded-full bg-paper/50" aria-hidden />
             {content.location}
           </p>

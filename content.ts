@@ -2,9 +2,9 @@
 export const content = {
   name: "Ruan",
   greeting: "Olá, eu sou",
-  role: "Desenvolvedor de sites e landing pages",
-  tagline: ["Desenvolvedor web", "Sites e landing pages"],
-  bio: "Crio sites rápidos e bem feitos que transformam visita em contato: chamada no WhatsApp, pedido de orçamento ou venda.",
+  role: "Desenvolvedor de sites e sistemas",
+  tagline: ["Sites e sistemas", "para negócios locais"],
+  bio: "Crio sites e sistemas que transformam visita em cliente: chamada no WhatsApp, horário marcado ou venda.",
   location: "Atendo todo o Brasil, de forma remota",
   available: "Agenda aberta para novos projetos",
   promise: ["Site sob medida,", "do rascunho ao ar."],

@@ -34,7 +34,7 @@ export default function Process() {
   return (
     <section id="processo" className="relative bg-ink px-5 py-20 md:px-10 md:py-28">
       <SectionHeading
-        label="03 / Como trabalho"
+        label="Como trabalho"
         title="Do primeiro oi ao site no ar"
         aside={
           <div className="reveal max-w-[36ch]" style={{ "--i": 1 } as CSSProperties}>
@@ -47,7 +47,7 @@ export default function Process() {
               rel="noopener noreferrer"
               className="mt-5 inline-block bg-signal px-6 py-3 text-sm font-semibold transition-colors hover:bg-paper hover:text-ink md:text-base"
             >
-              Começar pelo WhatsApp
+              Chamar no WhatsApp
             </a>
           </div>
         }

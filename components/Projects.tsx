@@ -10,7 +10,7 @@ export default function Projects() {
   return (
     <section id="projetos" className="relative bg-ink px-5 py-20 md:px-10 md:py-28">
       <SectionHeading
-        label="01 / Projetos selecionados"
+        label="Projetos selecionados"
         title="Sites no ar, trazendo clientes"
         aside={
           <p
@@ -45,13 +45,13 @@ export default function Projects() {
                 </span>
                 <div className="flex-1">
                   <h3 className="narrow text-2xl uppercase leading-tight md:text-3xl">{p.title}</h3>
-                  <p className="mt-1 text-xs text-paper/50 md:text-sm">
+                  <p className="mt-1 text-xs text-paper/60 md:text-sm">
                     {p.kind}, {p.place}
                   </p>
                 </div>
                 <span
                   aria-hidden
-                  className="text-xl text-paper/40 transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-paper"
+                  className="text-xl text-paper/55 transition duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-paper"
                 >
                   ↗
                 </span>

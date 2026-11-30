@@ -41,7 +41,8 @@ export function MinimalFooter() {
   const pages = [
     { title: "Início", href: "#" },
     { title: "Projetos", href: "#projetos" },
-    { title: "Chamar no WhatsApp", href: content.whatsapp },
+    { title: "Serviços", href: "#servicos" },
+    { title: "Como trabalho", href: "#processo" },
   ];
 
   const reach = [
@@ -72,7 +73,7 @@ export function MinimalFooter() {
               style={d(0.6)}
               className="reveal group flex w-max items-center gap-2 bg-signal px-5 py-2.5 text-sm font-semibold md:px-7 md:py-3.5 md:text-base transition-colors hover:bg-paper hover:text-ink"
             >
-              Vamos conversar
+              Chamar no WhatsApp
               <ArrowUpRightIcon className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
             <div className="flex gap-2">
@@ -97,7 +98,7 @@ export function MinimalFooter() {
         </div>
 
         <div className="reveal-line h-px w-full bg-paper/10" />
-        <p className="reveal px-5 py-5 text-center text-xs text-paper/40 md:text-sm">
+        <p className="reveal px-5 py-5 text-center text-xs text-paper/55 md:text-sm">
           © <CurrentYear /> Ruan Ferreira. Todos os direitos reservados.
         </p>
       </div>
@@ -118,7 +119,7 @@ function FooterColumn({
 }) {
   return (
     <div className="reveal col-span-6 sm:col-span-3 md:col-span-1" style={d(i)}>
-      <span className="mb-3 block text-xs text-paper/40 md:text-sm">{title}</span>
+      <span className="mb-3 block text-xs text-paper/60 md:text-sm">{title}</span>
       <div className="flex flex-col gap-1">
         {links.map(({ title, href }) => (
           <a

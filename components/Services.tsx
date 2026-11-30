@@ -16,7 +16,7 @@ export default function Services() {
 
   return (
     <section id="servicos" className="relative bg-ink px-5 py-20 md:px-10 md:py-28">
-      <SectionHeading label="02 / Serviços" title="Do site ao sistema que roda o negócio" />
+      <SectionHeading label="Serviços" title="Do site ao sistema que roda o negócio" />
 
       {/* Desktop */}
       <div className="mt-16 hidden gap-16 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -42,7 +42,7 @@ export default function Services() {
                   />
                   <span
                     className={`narrow text-5xl uppercase leading-[0.95] transition-colors duration-300 xl:text-6xl 2xl:text-7xl ${
-                      on ? "text-paper" : "text-paper/20 group-hover:text-paper/50"
+                      on ? "text-paper" : "text-paper/40 group-hover:text-paper/65"
                     }`}
                   >
                     {s.title}
