@@ -222,6 +222,7 @@
     animation: screen-in 0.55s cubic-bezier(0.2, 0.7, 0.1, 1) both;
   }
   /* Miniaturas de painel e estoque: os gráficos se montam quando a tela aparece. --i atrasa cada item. */
+  .anim-fan,
   .anim-rise,
   .anim-fade,
   .anim-draw,
@@ -258,6 +259,35 @@
   }
   .anim-pulse {
     animation: pulse-dot 1.6s ease-out infinite;
+  }
+  /* Leque de sites: os prints entram voando para o leque; o do meio depois fica flutuando.
+     As duas animações vão juntas numa regra só, senão uma classe anularia a outra. */
+  .anim-fan {
+    animation-name: fan-in;
+  }
+  .anim-fan.anim-float {
+    animation-name: fan-in, float-y;
+    animation-duration: 0.9s, 5s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1), ease-in-out;
+    animation-delay: calc(0.25s + var(--i, 0) * 0.08s), 1.2s;
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: both, none;
+  }
+}
+@keyframes fan-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+/* Usa a propriedade translate (não transform) para não brigar com a entrada nem com o rotate do leque. */
+@keyframes float-y {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
   }
 }
 @keyframes lift {

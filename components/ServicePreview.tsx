@@ -68,8 +68,8 @@ function Sites() {
       {shots.map((src, i) => (
         <div
           key={src}
-          className="absolute top-[12%] aspect-[16/10] w-[58%] overflow-hidden rounded border border-paper/15 shadow-2xl"
-          style={{ left: `${4 + i * 19}%`, rotate: `${(i - 1) * 4}deg`, zIndex: i === 1 ? 2 : 1 }}
+          className={`anim-fan absolute top-[12%] aspect-[16/10] w-[58%] overflow-hidden rounded border border-paper/15 shadow-2xl ${i === 1 ? "anim-float" : ""}`}
+          style={{ left: `${4 + i * 19}%`, rotate: `${(i - 1) * 4}deg`, zIndex: i === 1 ? 2 : 1, ...d(i === 1 ? 0 : 2) }}
         >
           <Image src={src} alt="" fill sizes="30vw" className="object-cover object-top" />
         </div>
