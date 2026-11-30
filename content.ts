@@ -70,7 +70,7 @@ export const content = {
     },
     {
       title: "Agendamento online",
-      preview: { kind: "image", src: "/servicos/agendamento.webp", address: "charme-barbershop.vercel.app/agendar" },
+      preview: { kind: "image", src: "/servicos/agendamento-2x.webp", address: "charme-barbershop.vercel.app/agendar" },
       summary: "O cliente escolhe serviço, profissional e horário pelo site. Você confirma pelo WhatsApp.",
       features: [
         "Horários por profissional e por dia da semana",
@@ -103,7 +103,7 @@ export const content = {
     },
     {
       title: "Catálogos",
-      preview: { kind: "image", src: "/servicos/catalogo-mauro-estilos.webp", address: "mauro-junior-tattoo.vercel.app/#estilos" },
+      preview: { kind: "image", src: "/servicos/catalogo-mauro-2x.webp", address: "mauro-junior-tattoo.vercel.app/#estilos" },
       summary: "Serviços e produtos com preço claro, para o cliente escolher antes de chamar.",
       features: [
         "Preços diferentes por dia da semana",

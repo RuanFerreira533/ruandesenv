@@ -164,7 +164,7 @@ export function LiveDemo() {
         </span>
       </div>
       <div className="relative aspect-[16/10]">
-        <Image src="/servicos/site-ruan.webp" alt="" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-top" />
+        <Image src="/servicos/site-ruan-2x.webp" alt="" fill quality={90} sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover object-top" />
         <div
           className="reveal-pop absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-lg border border-paper/15 bg-ink/85 px-3 py-2.5 text-sm backdrop-blur"
           style={i(1.2)}

@@ -30,6 +30,7 @@ export default function ServicePreview({ preview }: { preview: Preview }) {
             alt={`Tela de ${preview.address}`}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
+            quality={90}
             className="object-cover object-top"
           />
         )}
