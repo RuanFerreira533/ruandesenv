@@ -81,7 +81,7 @@ export const content = {
     },
     {
       title: "Sistema de gestão",
-      preview: { kind: "panel", address: "charme-barbershop.vercel.app/painel" },
+      preview: { kind: "panel", address: "app.seunegocio.com.br/painel" },
       summary: "Um painel para o dono controlar o dia a dia: agenda, clientes, vendas e dinheiro.",
       features: [
         "Clientes com histórico e lista de quem sumiu para chamar de novo",
@@ -92,7 +92,7 @@ export const content = {
     },
     {
       title: "Controle de estoque",
-      preview: { kind: "stock", address: "charme-barbershop.vercel.app/painel" },
+      preview: { kind: "stock", address: "app.seunegocio.com.br/estoque" },
       summary: "Cada produto com custo, preço e quantidade. Toda entrada, venda e perda fica registrada.",
       features: [
         "Entradas, vendas, devoluções, perdas e ajustes",
