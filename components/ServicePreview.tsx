@@ -5,12 +5,12 @@ import { Iphone } from "./ui/iphone";
 
 type Preview = (typeof content.services)[number]["preview"];
 
-// "Tela" de cada serviço: moldura de navegador com o endereço real do projeto.
-// Painel e estoque exigem login, então são miniaturas desenhadas com os módulos reais do sistema
-// e números de exemplo (avisado na barra).
+// "Tela" de cada serviço: moldura de navegador com o endereço do projeto. Sites é o leque com prints
+// reais; agendamento, painel, estoque e catálogo são miniaturas desenhadas em código, genéricas e
+// animadas, com números de exemplo (avisado na barra). Convites é o site real dentro de um celular.
 export default function ServicePreview({ preview }: { preview: Preview }) {
   if (preview.kind === "live" && preview.url) return <LivePhone url={preview.url} address={preview.address} />;
-  const example = preview.kind === "panel" || preview.kind === "stock";
+  const example = preview.kind !== "sites";
   return (
     <figure className="overflow-hidden rounded-md border border-paper/15 bg-ink shadow-[0_30px_80px_-30px_rgb(227_38_27/0.35)]">
       <div className="flex items-center gap-3 border-b border-paper/10 px-4 py-2.5">
@@ -24,16 +24,8 @@ export default function ServicePreview({ preview }: { preview: Preview }) {
       </div>
       <div className={`relative ${example ? "aspect-[4/5] sm:aspect-[16/10]" : "aspect-[16/10]"}`}>
         {preview.kind === "sites" && <Sites />}
-        {"src" in preview && preview.src && (
-          <Image
-            src={preview.src}
-            alt={`Tela de ${preview.address}`}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            quality={90}
-            className="object-cover object-top"
-          />
-        )}
+        {preview.kind === "booking" && <BookingMock />}
+        {preview.kind === "catalog" && <CatalogMock />}
         {preview.kind === "panel" && <PanelMock />}
         {preview.kind === "stock" && <StockMock />}
       </div>
@@ -291,6 +283,182 @@ function StockMock() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function BookingMock() {
+  const pros = [
+    ["AM", "Ana"],
+    ["JS", "João"],
+    ["LR", "Léo"],
+  ];
+  // Dezembro começando na terça (2 casas vazias); livres = dias com horário, 10 = dia escolhido.
+  const free = new Set([2, 3, 4, 9, 10, 11, 16, 17, 18, 23, 24, 30, 31]);
+  const cells = [...Array(2).fill(0), ...Array.from({ length: 31 }, (_, n) => n + 1)];
+  const slots = ["09:00", "09:30", "10:00", "10:30", "14:00", "14:30", "15:30", "16:00"];
+  const taken = new Set(["09:30", "14:00"]);
+  return (
+    <div className="absolute inset-0 flex flex-col gap-2 p-2.5 text-[10px] sm:flex-row sm:gap-4 sm:p-4 sm:text-xs" aria-hidden>
+      <div className="flex flex-col gap-2 sm:w-[36%] sm:gap-3">
+        <span className="narrow text-sm uppercase sm:text-lg">Agendar horário</span>
+        <div>
+          <p className="mb-1.5 text-paper/45">Serviço</p>
+          <div className="flex flex-wrap gap-1.5">
+            {["Avaliação, 30 min", "Sessão, 60 min", "Retorno"].map((s, n) => (
+              <span
+                key={s}
+                className={`anim-rise rounded-full border px-2 py-1 ${n === 1 ? "border-signal bg-signal/15 text-signal" : "border-paper/15 text-paper/60"}`}
+                style={d(n)}
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="hidden sm:block">
+          <p className="mb-1.5 text-paper/45">Profissional</p>
+          <div className="flex gap-2">
+            {pros.map(([ini, name], n) => (
+              <span key={ini} className="anim-rise flex flex-col items-center gap-1" style={d(n + 2)}>
+                <span
+                  className={`grid size-8 place-items-center rounded-full sm:size-10 ${
+                    n === 0 ? "bg-signal text-paper ring-2 ring-signal/40 ring-offset-2 ring-offset-ink" : "bg-paper/10 text-paper/60"
+                  }`}
+                >
+                  {ini}
+                </span>
+                <span className={n === 0 ? "text-paper" : "text-paper/50"}>{name}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="anim-rise mt-auto hidden rounded-md border border-paper/10 bg-paper/[0.03] p-2.5 sm:block" style={d(5)}>
+          <p className="text-paper/45">Seu horário</p>
+          <p className="mt-1 font-semibold">Sessão, 60 min com Ana</p>
+          <p className="text-paper/70">Quarta, 10/12 às 10:00</p>
+        </div>
+        <span className="anim-fade hidden rounded-md bg-signal px-3 py-2 text-center font-semibold sm:block">
+          Confirmar pelo WhatsApp
+        </span>
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col gap-2 rounded-md border border-paper/10 bg-paper/[0.03] p-2 sm:p-3">
+        <div className="flex items-center justify-between">
+          <span className="font-semibold">Dezembro</span>
+          <span className="flex gap-1 text-paper/40">
+            <span className="grid size-5 place-items-center rounded border border-paper/15">‹</span>
+            <span className="grid size-5 place-items-center rounded border border-paper/15">›</span>
+          </span>
+        </div>
+        <div className="grid grid-cols-7 gap-1 text-center sm:min-h-0 sm:flex-1 sm:auto-rows-fr sm:items-center">
+          {["D", "S", "T", "Q", "Q", "S", "S"].map((w, n) => (
+            <span key={n} className="text-paper/35">
+              {w}
+            </span>
+          ))}
+          {cells.map((day, n) =>
+            day === 0 ? (
+              <span key={`v${n}`} />
+            ) : (
+              <span
+                key={day}
+                className={`anim-fade rounded py-0.5 sm:py-1 ${
+                  day === 10
+                    ? "anim-pulse bg-signal font-semibold text-paper"
+                    : free.has(day)
+                      ? "border border-paper/20 font-semibold text-paper"
+                      : "text-paper/25"
+                }`}
+                style={d(n * 0.15)}
+              >
+                {day}
+              </span>
+            ),
+          )}
+        </div>
+        <p className="mt-1 text-paper/55">Quarta, 10 de dezembro</p>
+        <div className="grid grid-cols-4 gap-1.5">
+          {slots.map((t, n) => (
+            <span
+              key={t}
+              className={`anim-rise rounded border py-1 text-center ${n >= 4 ? "hidden sm:block" : ""} ${
+                t === "10:00"
+                  ? "border-signal bg-signal text-paper"
+                  : taken.has(t)
+                    ? "border-paper/5 text-paper/25 line-through"
+                    : "border-paper/15 text-paper/80"
+              }`}
+              style={d(n + 4)}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <span className="anim-fade mt-auto rounded-md bg-signal px-3 py-2 text-center font-semibold sm:hidden">
+          Confirmar pelo WhatsApp
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function CatalogMock() {
+  const products = [
+    ["Camiseta oversized", "R$ 89,90", 0.55],
+    ["Boné aba curva", "R$ 59,90", 0.3],
+    ["Caneca 350 ml", "R$ 39,90", 0.45],
+    ["Moletom básico", "R$ 149,90", 0.65],
+    ["Ecobag", "R$ 34,90", 0.35],
+    ["Garrafa 500 ml", "R$ 49,90", 0.5],
+    ["Meia cano alto", "R$ 24,90", 0.25],
+    ["Chaveiro", "R$ 14,90", 0.4],
+  ] as const;
+  return (
+    <div className="absolute inset-0 flex flex-col gap-2 p-2.5 text-[10px] sm:gap-3 sm:p-4 sm:text-xs" aria-hidden>
+      <div className="flex items-center gap-2">
+        <span className="narrow flex-1 text-sm uppercase sm:text-lg">Catálogo</span>
+        <span className="hidden rounded-full border border-paper/15 px-3 py-1 text-paper/45 sm:inline">Buscar</span>
+        <span className="relative grid size-7 place-items-center rounded-full border border-paper/15">
+          <span className="size-3 rounded-sm border border-paper/60" />
+          <span className="anim-pulse absolute -right-1 -top-1 grid size-3.5 place-items-center rounded-full bg-signal text-[8px]">
+            2
+          </span>
+        </span>
+      </div>
+      <div className="flex gap-3 border-b border-paper/10">
+        {["Todos", "Roupas", "Acessórios", "Casa"].map((t, n) => (
+          <span key={t} className={`relative pb-1.5 ${n === 0 ? "text-paper" : "text-paper/45"}`}>
+            {t}
+            {n === 0 && <span className="anim-grow-x absolute inset-x-0 -bottom-px h-0.5 bg-signal" />}
+          </span>
+        ))}
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        {products.map(([name, price, glow], n) => (
+          <div
+            key={name}
+            className={`anim-rise relative flex min-h-0 flex-col rounded-md border border-paper/10 bg-paper/[0.03] p-1.5 sm:p-2 ${n >= 4 ? "hidden sm:flex" : ""}`}
+            style={d(n)}
+          >
+            <span
+              className="relative min-h-0 flex-1 rounded"
+              style={{ background: `radial-gradient(70% 70% at 50% 60%, rgb(227 38 27 / ${glow}), rgb(20 16 16) 75%)` }}
+            >
+              <span className="absolute left-1/2 top-1/2 size-[38%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper/15" />
+            </span>
+            {n === 0 && (
+              <span className="absolute left-2.5 top-2.5 rounded bg-signal px-1.5 py-0.5 text-[9px] sm:left-3 sm:top-3">Mais pedido</span>
+            )}
+            <span className="mt-1.5 truncate text-paper/85">{name}</span>
+            <span className="flex items-center justify-between">
+              <span className="font-semibold">{price}</span>
+              <span className="grid size-5 place-items-center rounded-full bg-signal text-paper">+</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <span className="anim-fade self-end rounded-full bg-paper px-3 py-1.5 font-semibold text-ink">Pedir 2 itens pelo WhatsApp</span>
     </div>
   );
 }

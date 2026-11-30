@@ -54,8 +54,8 @@ export const content = {
     },
   ],
   // Serviços tirados do que já está no ar (GitHub + Vercel).
-  // "preview" é o que aparece na tela ao lado: print real (image), os 3 sites (sites), site rodando num celular (live) ou
-  // miniatura do painel/estoque desenhada em código (panel/stock), porque o painel real exige login.
+  // "preview" é o que aparece na tela ao lado: os 3 sites (sites), site rodando num celular (live) ou
+  // miniaturas desenhadas em código (booking/panel/stock/catalog), genéricas e animadas.
   services: [
     {
       title: "Sites e landing pages",
@@ -70,7 +70,7 @@ export const content = {
     },
     {
       title: "Agendamento online",
-      preview: { kind: "image", src: "/servicos/agendamento-2x.webp", address: "charme-barbershop.vercel.app/agendar" },
+      preview: { kind: "booking", address: "seunegocio.com.br/agendar" },
       summary: "O cliente escolhe serviço, profissional e horário pelo site. Você confirma pelo WhatsApp.",
       features: [
         "Horários por profissional e por dia da semana",
@@ -103,7 +103,7 @@ export const content = {
     },
     {
       title: "Catálogos",
-      preview: { kind: "image", src: "/servicos/catalogo-mauro-2x.webp", address: "mauro-junior-tattoo.vercel.app/#estilos" },
+      preview: { kind: "catalog", address: "seunegocio.com.br/catalogo" },
       summary: "Serviços e produtos com preço claro, para o cliente escolher antes de chamar.",
       features: [
         "Preços diferentes por dia da semana",
